@@ -12,8 +12,8 @@
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
 
-  --font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Inter Tight", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --pad: clamp(20px, 4.2vw, 68px);
   --header-h: 84px;
@@ -154,8 +154,34 @@ button { font: inherit; color: inherit; }
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
+
+/* language switch */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted-dim);
+}
+
+.lang button {
+  padding: 4px 2px;
+  background: none;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.lang button:hover { color: #fff; }
+.lang button[aria-pressed="true"] { color: #fff; }
+.lang span { opacity: 0.35; }
 
 /* ---------- buttons ---------- */
 
@@ -905,6 +931,29 @@ figcaption {
 
 body.dialog-open { overflow: hidden; }
 
+/* ---------- Chinese typography ---------- */
+
+:lang(zh) .hero-title {
+  font-size: clamp(2.9rem, 7.2vw, 6.8rem);
+  letter-spacing: 0.02em;
+  line-height: 1.04;
+}
+
+:lang(zh) .section-head h2,
+:lang(zh) .about-copy h2,
+:lang(zh) .contact-main h2 {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+:lang(zh) .eyebrow { letter-spacing: 0.14em; }
+
+:lang(zh) .hero-lead,
+:lang(zh) .about-copy p,
+:lang(zh) .contact-note { line-height: 1.95; }
+
+:lang(zh) .hero-meta { letter-spacing: 0.1em; }
+
 /* ---------- reveal ---------- */
 
 .reveal {
@@ -993,6 +1042,10 @@ body.dialog-open { overflow: hidden; }
   .dialog-body { padding: 24px 22px 28px; }
 
   .mobile-nav { top: calc(var(--header-h) - 2px); }
+}
+
+@media (max-width: 380px) {
+  .header-end > .btn { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
